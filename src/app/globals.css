@@ -1,0 +1,186 @@
+@import 'tailwindcss';
+
+/**
+ * Intent Watch design system.
+ *
+ * Implemented from the Claude Design canvas (IntentWatch.dc.html). Warm paper
+ * rather than the usual cool SaaS grey, an editorial serif for display, and a
+ * single rust accent that only ever marks the thing that moved.
+ *
+ * The palette commits to one look on purpose. This is a screen someone opens
+ * at 6am before their first coffee to read what changed overnight; the paper
+ * ground and the serif are doing the same job a newspaper masthead does.
+ */
+@theme {
+  /* Ground and ink */
+  --color-paper: #f4f1ec;
+  --color-paper-2: #faf8f5;
+  --color-paper-3: #fbfaf7;
+  --color-ink: #14120f;
+  --color-ink-2: #211e19;
+  --color-ink-3: #2b2620;
+  --color-ink-4: #3a352d;
+
+  /* Muted text, warm rather than grey */
+  --color-mute: #5d574d;
+  --color-mute-2: #6f6a60;
+  --color-mute-3: #8b8478;
+  --color-mute-4: #a09889;
+
+  /* Rust — the bell. Marks the signal, never decoration. */
+  --color-rust: #b8442a;
+  --color-rust-deep: #9c3722;
+  --color-rust-dark: #8f3320;
+
+  /* Anneal green and alarm red */
+  --color-anneal: #2f6b4f;
+  --color-alarm: #a32c2c;
+
+  --font-display: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+  --font-sans: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Consolas, monospace;
+}
+
+:root {
+  --line: rgba(20, 18, 15, 0.09);
+  --line-2: rgba(20, 18, 15, 0.14);
+  --line-3: rgba(20, 18, 15, 0.22);
+  --on-dark: rgba(244, 241, 236, 1);
+  --on-dark-dim: rgba(244, 241, 236, 0.42);
+  --on-dark-faint: rgba(244, 241, 236, 0.1);
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: #f0d9b5;
+}
+
+a {
+  color: var(--color-rust);
+  text-decoration: none;
+}
+a:hover {
+  color: var(--color-rust-dark);
+}
+
+/* ------------------------------------------------------------- primitives */
+
+/** Display type. The serif carries every page title and every large number. */
+.display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.4px;
+}
+
+/** Small uppercase mono label. The workhorse of this design. */
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--color-mute-3);
+}
+
+.mono {
+  font-family: var(--font-mono);
+}
+
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+.card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+}
+
+.card-hover {
+  transition: border-color 0.14s ease, box-shadow 0.14s ease;
+}
+.card-hover:hover {
+  border-color: rgba(20, 18, 15, 0.22);
+  box-shadow: 0 2px 8px rgba(20, 18, 15, 0.07);
+}
+
+/** A cited claim keeps a visible thread back to its source. */
+.evidence {
+  padding-left: 11px;
+  border-left: 2px solid rgba(184, 68, 42, 0.28);
+}
+.evidence-blocked {
+  border-left-color: rgba(163, 44, 44, 0.45);
+}
+
+/* Buttons ---------------------------------------------------------------- */
+
+.btn {
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  border-radius: 7px;
+  cursor: pointer;
+  padding: 10px 15px;
+  border: 1px solid transparent;
+  transition: background-color 0.14s ease, border-color 0.14s ease;
+}
+.btn-primary {
+  background: var(--color-rust);
+  color: #fff;
+  font-weight: 500;
+}
+.btn-primary:hover {
+  background: var(--color-rust-deep);
+}
+.btn-ink {
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+.btn-ink:hover {
+  background: var(--color-ink-3);
+}
+.btn-quiet {
+  background: #fff;
+  border-color: var(--line-2);
+  color: var(--color-ink);
+}
+.btn-quiet:hover {
+  border-color: rgba(20, 18, 15, 0.4);
+}
+.btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+/* Motion ----------------------------------------------------------------- */
+
+@keyframes bwpulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+.pulsing {
+  animation: bwpulse 1.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pulsing {
+    animation: none;
+  }
+}

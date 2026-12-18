@@ -1,0 +1,15 @@
+{
+  "generatedAt": "2026-12-18T10:29:00.422Z",
+  "heals": [],
+  "stats": {
+    "attempts": 0,
+    "approved": 0,
+    "rejected": 0,
+    "ineffective": 0,
+    "errored": 0,
+    "quarantined": 0,
+    "successRate": 0,
+    "medianMs": 0,
+    "rowsRecovered": 0
+  }
+}

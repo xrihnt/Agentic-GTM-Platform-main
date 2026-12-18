@@ -1,0 +1,13 @@
+{
+  "generatedAt": "2026-12-18T10:29:00.422Z",
+  "signalCount": 12,
+  "targetCount": 20,
+  "collectorCount": 7,
+  "eventCount": 0,
+  "verifiedSourceCount": 129,
+  "jobBoardCount": 11,
+  "icp": {
+    "name": "Mid-market B2B SaaS moving upmarket",
+    "threshold": 35
+  }
+}
