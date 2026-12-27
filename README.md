@@ -4,6 +4,18 @@
 
 Intent Watch reads the earliest public evidence of where a company is headed — the pricing page, the job post, the compliance badge — before the rest of the market notices.
 
+## Contents
+
+- [What it does](#the-idea)
+- [Signal definition](#one-string-three-jobs)
+- [Architecture](#architecture)
+- [Self-healing and safety](#self-healing-is-a-product-requirement-not-a-demo)
+- [Quickstart](#quickstart)
+- [Demo data and live operation](#demo-data-and-live-operation)
+- [Deployment](#deployment-model)
+- [Project structure](#repo-layout)
+- [Compliance](#compliance-enforced-in-code)
+
 ---
 
 ## The idea
@@ -16,16 +28,11 @@ Intent Watch does both halves: it watches the long tail, and it repairs itself w
 
 This is the whole design. A GTM user writes one plain-language sentence, and it lives in exactly one place — `watch` in [`config/signals.yaml`](config/signals.yaml):
 
-```
-                    signals.yaml
-                         │
-                  SignalSpec.watch
-                         │
-      ┌──────────────────┼──────────────────┐
-      ▼                  ▼                  ▼
- Signal Studio    scraper create      scraper heal
- shows it to      provisions the      repairs it when
- the user         collector from it   the page changes
+```mermaid
+flowchart LR
+    W["signals.yaml: watch"] --> UI["Signal Studio displays it"]
+    W --> CREATE["Collector provisioning"]
+    W --> HEAL["Repair request when extraction drifts"]
 ```
 
 ```yaml
@@ -50,21 +57,34 @@ To be precise about the division of labour: `watch` says **what to extract**, `f
 
 `bdata scraper heal` stops at an approval gate by design and hands back a `preview_result`. There is also a `--auto-approve` flag. **We never use it.**
 
-```
-HEALTHY   ──drift detected────────────────▶ DEGRADED
-DEGRADED  ──scraper heal──────────────────▶ HEALING
-HEALING   ──awaiting_approval + preview───▶ VERIFYING
-VERIFYING ──preview meets contract────────▶ scraper approve          ──▶ HEALED ──▶ HEALTHY
-VERIFYING ──preview fails─────────────────▶ scraper approve --reject ──▶ DEGRADED │ QUARANTINED
+```mermaid
+flowchart TD
+    A["New observation"] --> B["Compare row counts and field null rates to baseline"]
+    B --> C{"Drift detected?"}
+    C -- "No" --> H["Keep collector healthy"]
+    C -- "Yes" --> D["Build repair request from watch + observed failure"]
+    D --> E["Bright Data returns a repair preview"]
+    E --> F{"Preview meets required-field contract?"}
+    F -- "No" --> G["Reject preview and refine request"]
+    G --> R{"Repair attempts remain?"}
+    R -- "Yes" --> D
+    R -- "No" --> Q["Quarantine collector"]
+    F -- "Yes" --> P["Approve repair"]
+    P --> V["Run collector against production source"]
+    V --> X{"Production output passes contract?"}
+    X -- "Yes" --> S["Mark healthy and refresh baseline"]
+    X -- "No" --> Q
+    E -- "Repair error" --> Q
+    Q --> BLOCK["Block campaigns that cite this collector"]
 ```
 
-In `VERIFYING`, Intent Watch scores the preview against the signal's own `fields.required` contract and only then approves — or actively rejects, sharpens the prompt to state the contract explicitly, and retries. Two failures quarantine the collector.
+In `VERIFYING`, Intent Watch scores the preview against the signal's own `fields.required` contract and only then approves—or actively rejects, sharpens the request to state the contract explicitly, and retries. Two failed attempts quarantine the collector. A successful preview is still not enough: a production run must pass the contract too.
 
 And a quarantined collector **blocks campaign approval downstream**:
 
-> 🔒 **Blocked** — source collector `c_8f2a91` is DEGRADED. Healing in progress.
+> **Blocked** — source collector `c_8f2a91` is QUARANTINED. Manual review is required.
 
-Sending a prospect a claim sourced from a broken scraper is worse than sending nothing at all: it is confidently wrong, in writing, to someone you want to sell to. That is why [`canApprove()`](src/core/campaign/gate.ts) is a hard precondition on the send path rather than a dashboard widget — and why healing is load-bearing.
+Sending a prospect a claim sourced from a broken scraper is worse than sending nothing at all: it is confidently wrong, in writing, to someone you want to sell to. That is why [`canApprove()`](src/core/campaign/gate.ts) is a hard precondition in campaign approval checks rather than a dashboard widget—and why healing is load-bearing.
 
 The catch a scraper platform exists for: **a broken scraper does not return an error.** It returns 200, and rows, and every field inside them is null. [`detectDrift()`](src/core/anneal/health.ts) watches per-field null rates and row counts against a rolling baseline, because that silent failure is the only one that matters.
 
@@ -72,7 +92,7 @@ See [ADR 003](docs/adr/003-verify-before-approve.md).
 
 ## Quickstart
 
-Requires **Node 22+**. Nothing else — no database to run, no native modules to compile.
+Requires **Node 22+**. No external database service or native modules are required; the local engine uses Node's built-in SQLite.
 
 ```bash
 npm install
@@ -82,76 +102,136 @@ npm run demo          # seed the scenario, export, and serve on :3000
 Then open <http://localhost:3000>.
 
 ```bash
-npm run check         # typecheck + 126 tests
-npm run probe         # verify which public pages each target actually serves
-npm run iw -- run     # collect from live sources, diff, fire signals
-npm run iw -- brief   # render today's brief in the terminal
-npm run iw -- enrich  # read brand kits off each target's homepage
+npm run check                           # typecheck + test suite
+npm run probe                           # check configured public source URLs
+npm run iw -- status                    # inspect config and collector health
+npm run iw -- run                       # collect, diff, match, and check health
+npm run iw -- heal <collectorId>        # run a repair for one collector
+npm run iw -- export                    # refresh the JSON read by the web app
 ```
 
-`make demo`, `make check`, `make bench` also work where `make` is available.
+`npm run dev` only starts the Next.js app. It does not seed data or collect from websites; use `npm run demo` for the ready-to-view sample.
 
-To provision real collectors, put a key in `.env` (copy `.env.example`) or run `bdata login`, then `npm run iw:provision`.
+For live collection, configure the sources and Bright Data credentials first. Copy `.env.example` to `.env`, set `BRIGHTDATA_API_KEY` or authenticate with `bdata login`, then run `npm run iw:provision`. Live collection and repair can contact external services and may incur Bright Data usage.
 
-For deployment, set `SITE_URL` to the public HTTPS origin (for example, `https://example.com`) before building. This enables the canonical URL and absolute sitemap/robots links; the landing page stays indexable while workspace and demo routes are marked `noindex`.
+On Vercel, canonical metadata and the sitemap use the project's production domain by default. For a custom domain or non-Vercel deployment, set `SITE_URL` to the public HTTPS origin; workspace routes remain `noindex`.
 
-## What is real and what is seeded
+## Demo data and live operation
 
-Being explicit, because it matters:
+`npm run demo` creates a reproducible sample database at `data/demo.db`, runs the normal export step, and starts the web app. The demo snapshots are authored and use a fixed date so the same scenario can be replayed. Signal matching, scoring, brief generation, campaign drafting, and approval checks still run through the project's actual code.
 
-**Real, verified against live sources:**
-- 129 `(target, signal)` sources probed live before any credit was spent — recorded in [`config/sources.json`](config/sources.json)
-- 20/20 brand kits extracted from real homepages, resolving to genuinely correct brand colours (Supabase `#3ecf8e`, Clerk `#6c47ff`, Vanta `#5230d7`)
-- 11 job boards normalising cleanly across Greenhouse, Lever and Ashby with zero null titles
-- 60 observations collected from live sources, zero errors
-- Live Bright Data collectors returning real extraction — Cal.com's compliance badges (ISO 27001, SOC 2, CCPA, GDPR), PostHog's customer stories
-- A complete heal cycle against a genuinely broken collector: `0 rows / 100% null → 5 rows / 0% null`, verdict from `verifyAgainstContract()` rather than from eyeballing the preview
-- 131 tests, all passing
+The Next.js app reads the latest JSON snapshots in `data/export`; it does not call Bright Data, run the CLI, or write to SQLite. Consequently, `npm run dev` serves whatever was last exported, and a Vercel deployment is a read-only snapshot until new exports are generated and deployed.
 
-**Scripted, and labelled as such:** the demo scenario in [`cli/seed.ts`](cli/seed.ts). A signal fires on a *change*, so a demo needs two snapshots with something different between them, and real change arrives on a company's roadmap timescale rather than a hackathon's. The snapshots are authored. **The events are not** — they run through the same `match()` the pipeline uses, so every evidence sentence, score and gate verdict is computed by real code from real config. Change a threshold in `signals.yaml` and the demo output changes with it. It writes to a separate database so seeded numbers can never be mistaken for observed ones.
+For a live run, configure verified sources, provision the required collectors, and run the CLI with Bright Data credentials available. Export the resulting data before starting or building the web app. Do not present the seeded demo snapshots as live monitoring results.
+
+### Environment variables
+
+| Variable | Purpose |
+|---|---|
+| `SITE_URL` | Optional public HTTPS origin for canonical metadata and sitemap URLs; defaults to the Vercel production domain |
+| `BRIGHTDATA_API_KEY` | Bright Data API access for live collection and collector operations; alternatively authenticate the `bdata` CLI |
+| `INTENT_WATCH_DRY_RUN=1` | Exercise the pipeline against fixtures without spending Bright Data credits |
+| `INTENT_WATCH_WEBHOOK_URL` | Optional campaign-publish webhook |
+| `INTENT_WATCH_SLACK_WEBHOOK_URL` | Optional Slack notification destination |
+
+Keep secrets in an ignored `.env` file locally or in the worker's secret manager. Do not put Bright Data credentials in the Vercel frontend environment.
 
 ## Architecture
 
-```
-config/*.yaml ─▶ loader (zod) ─▶ SignalSpec[]
-                                     │
-   SourceAdapter registry ── 6 adapters ──▶ Observation
-        │                                        │
-   compliance preflight                    snapshot store
-   (denylist + robots)                           │
-                                    diff ─▶ fire_when ─▶ SignalEvent
-                                                            │
-                              evidence ledger ◀── score (icp.yaml)
-                                    │                       │
-                                    │                 Morning Brief
-                                    │                       │
-                                    │                 enrich ─▶ brand kit
-                                    │                       │
-                                    └──────────▶ Campaign Forge
-                                                            │
-                    collector health ─▶ APPROVAL GATE (blocks on DEGRADED)
-                                                            │
-                                            microsite · webhook · export
+Intent Watch has two cooperating parts: a **CLI engine** that collects and processes data, and a **read-only Next.js app** that presents the latest exported snapshot.
+
+```mermaid
+flowchart LR
+    subgraph Inputs["Configuration"]
+        SIG["signals.yaml<br/>what to watch + field contract"]
+        TARGETS["targets.yaml<br/>accounts + source bindings"]
+        ICP["icp.yaml<br/>fit criteria + threshold"]
+    end
+
+    subgraph Engine["CLI engine or scheduled job"]
+        LOAD["Validate configuration"]
+        PAIRS["Build signal / target pairs"]
+        PREFLIGHT{"Compliance preflight"}
+        REFUSED["Refuse fetch"]
+        ADAPTER["Select source adapter"]
+        OBS["Fetch and normalize observation"]
+        DB[("SQLite observations + events")]
+        DIFF["Compare with prior observation"]
+        MATCH{"Does fire_when match?"}
+        NOEVENT["No signal event"]
+        EVENT["Create evidence-backed signal"]
+        SCORE["Score account against ICP"]
+        BRIEF["Build brief and campaign drafts"]
+        HASCOLLECTOR{"Has a Bright Data collector?"}
+        HEALTH["Check collector health"]
+        NOHEALTH["No collector health check needed"]
+        GATE{"Are cited sources safe?"}
+        READY["Campaign is eligible for human review"]
+        BLOCKED["Campaign is blocked"]
+        EXPORT["Export JSON snapshots"]
+    end
+
+    subgraph Web["Read-only web app"]
+        FILES["data/export/*.json"]
+        UI["Next.js pages"]
+        USER["GTM user"]
+    end
+
+    SIG --> LOAD
+    TARGETS --> LOAD
+    ICP --> LOAD
+    LOAD --> PAIRS --> PREFLIGHT
+    PREFLIGHT -- "Refused" --> REFUSED
+    PREFLIGHT -- "Allowed" --> ADAPTER --> OBS --> DB
+    DB --> DIFF --> MATCH
+    MATCH -- "No" --> NOEVENT
+    MATCH -- "Yes" --> EVENT --> SCORE --> BRIEF --> GATE
+    OBS --> HASCOLLECTOR
+    HASCOLLECTOR -- "Yes" --> HEALTH
+    HASCOLLECTOR -- "No" --> NOHEALTH
+    HEALTH --> GATE
+    GATE -- "Yes" --> READY
+    GATE -- "No" --> BLOCKED
+    DB --> EXPORT --> FILES --> UI --> USER
 ```
 
-Anneal runs alongside all of it, reading snapshot statistics and writing collector health back into the gate.
+Every adapter performs the same compliance preflight before fetching. Observations are stored, compared with the previous observation for the same source, and evaluated against the signal's `fire_when` rules. Matching events carry source URLs and timestamps, which are then used for scoring, briefs, and campaign assets.
+
+The CLI is the writer: it talks to sources and SQLite. The web app is the reader: it loads JSON exports and does not run collection or repair work. This separation makes the UI deployable to Vercel while keeping the data pipeline in a local or scheduled environment.
 
 ### Scraper types
 
-Four distinct Bright Data scraper types, used where scraping is the honest tool:
+Six adapter kinds are registered. Three use Bright Data for pages that need extraction; three read public structured feeds or APIs directly.
 
 | Adapter | Route | Reason |
 |---|---|---|
-| `web` | Bright Data — **PDP** | Bespoke, JS-rendered marketing pages |
-| `docs` | Bright Data — **Sitemap** | Documentation content at scale |
-| `search` | Bright Data — **Search** | Keyword discovery, no URL needed |
-| `careers` | Bright Data — **Discovery** | Companies with no public board API |
-| `jobs` | Direct HTTP | Greenhouse/Lever/Ashby publish documented JSON |
-| `rss`, `sitemap` | Direct HTTP | Already structured XML |
+| `web` | Bright Data — **PDP** | Bespoke, JavaScript-rendered company pages |
+| `docs` | Bright Data — **Sitemap** | Documentation content |
+| `search` | Bright Data — **Search** | Keyword discovery |
+| `jobs` | Direct HTTP | Greenhouse, Lever, and Ashby publish public JSON APIs |
+| `rss` | Direct HTTP | RSS and Atom feeds are already structured |
+| `sitemap` | Direct HTTP | Public sitemap XML is already structured |
 
-Routing an RSS feed through a scraper would be theatre. See [ADR 002](docs/adr/002-adapter-boundary.md).
+Structured sources do not need a scraper; using one would add cost and another failure mode. See [ADR 002](docs/adr/002-adapter-boundary.md).
 
-Collectors are reachable two ways over the same Collector ID — the CLI (`scraper run`) and the HTTP API (`POST /dca/trigger`, for CI where no CLI exists). Healing preserves the ID, so both paths survive a repair with nothing downstream touched.
+Bright Data collectors can run through the CLI or the HTTP trigger endpoint. Both paths use the same Collector ID, which the heal process preserves during repair.
+
+### Deployment model
+
+```mermaid
+flowchart LR
+    RUN["CLI or CI job"] --> SOURCES["Public sources"]
+    RUN --> DB[("SQLite")]
+    DB --> EXPORT["intent-watch export"]
+    EXPORT --> JSON["data/export/*.json"]
+    JSON --> COMMIT["Commit and push snapshot"]
+    COMMIT --> VERCEL["Vercel builds Next.js app"]
+    VERCEL --> SITE["Read-only portfolio/demo site"]
+```
+
+Vercel can host the Next.js app and the JSON snapshot included in the deployment. It does not run the CLI as a persistent worker or provide durable storage for this project's local SQLite database. For live operation, run collection and export in a separate worker or CI job, then publish the new JSON snapshot. Keep Bright Data credentials in the worker's environment—never in browser code or exported JSON.
+
+For a portfolio/demo deployment, import the repository root into Vercel and use the default Next.js build (`npm run build`). Vercel uses the project's production domain for canonical metadata and the sitemap; set `SITE_URL` if you use a custom domain. Commit the desired `data/export/*.json` snapshot before deploying; Vercel does not run `npm run demo` or refresh the data automatically.
 
 ## Compliance, enforced in code
 
@@ -166,21 +246,42 @@ The rule is *public data only — no login-walled sites, no paywalled content, n
 ## Repo layout
 
 ```
-config/          signals.yaml (12 templates as data) · icp.yaml · targets.yaml · sources.json
+config/          signals.yaml · icp.yaml · targets.yaml · sources.json · collectors.json
 src/core/
-  adapters/      SourceAdapter interface + 6 implementations + compliance
-  brightdata/    cli.ts — the ONLY shell-out · trigger.ts — Collector ID as an API
+  adapters/      SourceAdapter registry · public-source adapters · compliance
+  brightdata/    CLI and HTTP trigger integration
   signals/       fieldpath · diff · match · score
-  anneal/        health (drift detection) · machine (pure FSM) · heal (the driver)
-  campaign/      forge · gate — the load-bearing precondition
-  enrich/        brandkit
-  store/         db (node:sqlite) · export
-src/app/         (app) brief · studio · accounts · dashboard
-                 (microsite) m/[slug] — generated pitch pages
-                 (fixture) drift-injection pages
-cli/             intent-watch · provision · seed
-docs/adr/        three decisions and what they cost
+  anneal/        baselines · drift detection · repair state machine
+  campaign/      evidence-backed asset generation · approval gate
+  enrich/        brand kits · account profiles
+  store/         SQLite persistence · JSON export
+src/app/         (marketing) landing page
+                 (app) brief · discover · studio · accounts · integrations · heal · dashboard
+                 (microsite) generated campaign pages
+                 (fixture) test pages for extraction drift
+src/components/  shared interface components
+src/lib/         readers for data/export JSON
+cli/             collection engine · collector provisioning · demo seed
+data/export/     JSON snapshots consumed by the Next.js app
+tests/           unit and compliance tests
+docs/adr/        architecture decision records
 ```
+
+### Main routes
+
+| Route | Purpose |
+|---|---|
+| `/` | Product landing page |
+| `/brief` | Ranked account signals with source evidence |
+| `/discover` | Find accounts from public job-board signals |
+| `/studio` | Define and inspect signal templates |
+| `/accounts` and `/accounts/[id]` | Account scores, evidence, and campaign drafts |
+| `/integrations` | Configured data-source and integration status |
+| `/heal` | Collector repair history and verification outcomes |
+| `/dashboard` | Pipeline, source health, and repair metrics |
+| `/m/[slug]` | Generated campaign microsite |
+
+The workspace routes are marked `noindex`; only the public landing page is intended for search indexing.
 
 ## Notable engineering
 

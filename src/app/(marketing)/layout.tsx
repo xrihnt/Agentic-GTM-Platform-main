@@ -4,9 +4,9 @@ import './marketing.css'
 import { getSiteUrl } from '../../lib/site-url'
 
 const siteUrl = getSiteUrl()
-const title = 'Intent Watch | Public-web buying signals for B2B SaaS'
+const title = 'B2B SaaS Buying Signals & Intent Data | Intent Watch'
 const description =
-  'Monitor public pricing, hiring, security and product pages for B2B SaaS buying signals. Verify every change against its source and turn timely evidence into outreach.'
+  'Find B2B SaaS buying signals in public pricing, hiring, security and product pages. Verify each change against its source before prioritizing outreach.'
 
 export const metadata: Metadata = {
   ...(siteUrl ? { metadataBase: siteUrl, alternates: { canonical: '/' } } : {}),

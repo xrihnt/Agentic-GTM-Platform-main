@@ -121,13 +121,13 @@ export function MarketingSite({
             <span className="release-arrow" aria-hidden="true">↗</span>
           </a>
           <h1 id="hero-heading">
-            The signal was there.
+            Find B2B SaaS
             <br />
-            <span>Now you’ll see it.</span>
+            <span>buying signals sooner.</span>
           </h1>
           <p className="hero-copy">
-            Intent Watch catches meaningful changes on public company pages—new pricing,
-            compliance badges, hiring—and turns the evidence into a campaign your team can trust.
+            Intent Watch monitors public pricing, hiring, security and product pages for buying
+            signals. Each change links to its source so your team can prioritize outreach with evidence.
           </p>
           <div className="hero-actions">
             <Link href="/brief" className="button button-primary">

@@ -25,7 +25,7 @@ export default function HomePage() {
         applicationCategory: 'BusinessApplication',
         operatingSystem: 'Web',
         description:
-          'Monitor public company pages for B2B SaaS buying signals, verify changes against source evidence, and prioritize timely account outreach.',
+          'Find B2B SaaS buying signals in public pricing, hiring, security and product pages. Verify each change against its source before prioritizing outreach.',
         featureList: [
           'Monitor public pricing, security, documentation, and hiring pages',
           'Trace signal evidence back to its public source',
