@@ -15,13 +15,13 @@ import type { HealthState } from '../core/types'
 
 /** Validated steps — see charts.tsx for why these differ from the canvas. */
 const HEALTH: Record<string, { fg: string; bg: string; label: string }> = {
-  HEALTHY: { fg: '#2f8259', bg: 'rgba(47,130,89,.11)', label: 'healthy' },
-  HEALED: { fg: '#2f8259', bg: 'rgba(47,130,89,.11)', label: 'healed' },
-  DEGRADED: { fg: '#6b6459', bg: 'rgba(20,18,15,.07)', label: 'degraded' },
-  HEALING: { fg: '#6b6459', bg: 'rgba(20,18,15,.07)', label: 'healing' },
-  VERIFYING: { fg: '#6b6459', bg: 'rgba(20,18,15,.07)', label: 'verifying' },
-  QUARANTINED: { fg: '#901f1f', bg: 'rgba(144,31,31,.09)', label: 'quarantined' },
-  UNKNOWN: { fg: '#8b8478', bg: 'rgba(20,18,15,.06)', label: 'unknown' },
+  HEALTHY: { fg: 'var(--color-rust)', bg: 'rgba(183,210,194,.12)', label: 'healthy' },
+  HEALED: { fg: 'var(--color-rust)', bg: 'rgba(183,210,194,.12)', label: 'healed' },
+  DEGRADED: { fg: 'var(--color-ink-3)', bg: 'rgba(193,200,214,.1)', label: 'degraded' },
+  HEALING: { fg: 'var(--color-ink-3)', bg: 'rgba(193,200,214,.1)', label: 'healing' },
+  VERIFYING: { fg: 'var(--color-ink-3)', bg: 'rgba(193,200,214,.1)', label: 'verifying' },
+  QUARANTINED: { fg: 'var(--color-alarm)', bg: 'rgba(251,113,133,.12)', label: 'quarantined' },
+  UNKNOWN: { fg: 'var(--color-mute)', bg: 'rgba(160,169,186,.1)', label: 'unknown' },
 }
 
 export function Pill({ state }: { state: HealthState | 'UNKNOWN' }) {

@@ -40,7 +40,7 @@ export default function HealPage() {
             Anneal · heal log
           </span>
           <h1 className="display" style={{ margin: 0, fontSize: 40 }}>
-            Heat, cool, and the defect is gone.
+            Repairs count only when production agrees.
           </h1>
         </div>
         <div style={{ display: 'flex', gap: 22, flex: 'none' }}>
@@ -58,8 +58,8 @@ export default function HealPage() {
           style={{
             marginBottom: 14,
             padding: '14px 16px',
-            background: 'rgba(163,44,44,.06)',
-            border: '1px solid rgba(163,44,44,.22)',
+            background: 'rgba(251,113,133,.08)',
+            border: '1px solid rgba(251,113,133,.24)',
             borderRadius: 10,
             display: 'flex',
             gap: 12,
@@ -68,11 +68,11 @@ export default function HealPage() {
         >
           <span
             className="mono"
-            style={{ fontSize: 10, letterSpacing: '.12em', textTransform: 'uppercase', color: '#a32c2c', paddingTop: 2, flex: 'none' }}
+            style={{ fontSize: 10, letterSpacing: '.12em', textTransform: 'uppercase', color: 'var(--color-alarm)', paddingTop: 2, flex: 'none' }}
           >
             note
           </span>
-          <p style={{ margin: 0, fontSize: 13, lineHeight: 1.55, color: '#5a3a34', textWrap: 'pretty' }}>
+          <p style={{ margin: 0, fontSize: 13, lineHeight: 1.55, color: 'var(--color-ink-2)', textWrap: 'pretty' }}>
             {stats.ineffective} repair{stats.ineffective === 1 ? '' : 's'} passed the field contract
             in preview, were approved, and left the next production run returning the same broken
             output. They are recorded as <span className="mono">approved_ineffective</span> and their
@@ -118,14 +118,14 @@ export default function HealPage() {
                 <span className="mono" style={{ fontSize: 11.5, width: 210, flex: 'none' }}>
                   {c.key}
                 </span>
-                <span className="mono" style={{ flex: 1, minWidth: 180, fontSize: 10.5, color: 'var(--color-mute-3)' }}>
+                <span className="mono" style={{ flex: 1, minWidth: 180, fontSize: 10.5, color: 'var(--color-mute-2)' }}>
                   {c.collectorId} · {c.seedUrl}
                 </span>
                 <Pill state={c.state} />
               </div>
             ))}
           </div>
-          <p style={{ margin: '10px 0 0', fontSize: 12, lineHeight: 1.5, color: 'var(--color-mute-2)', textWrap: 'pretty' }}>
+          <p style={{ margin: '10px 0 0', fontSize: 12, lineHeight: 1.5, color: 'var(--color-mute)', textWrap: 'pretty' }}>
             A quarantined collector blocks campaign approval for every account that cites it. It
             leaves quarantine only when a production run passes the signal&rsquo;s own field contract.
           </p>
@@ -141,21 +141,27 @@ function HealCard({ heal }: { heal: HealEvent }) {
 
   // Where the collector actually stopped.
   const reachedIndex = ineffective
-    ? TRACK.indexOf('HEALED')
+    ? TRACK.indexOf('VERIFYING')
     : confirmed
       ? TRACK.length - 1
       : TRACK.indexOf(heal.toState as (typeof TRACK)[number]) >= 0
         ? TRACK.indexOf(heal.toState as (typeof TRACK)[number])
         : TRACK.indexOf('HEALING')
 
-  const endColor = confirmed ? '#2f6b4f' : ineffective ? '#a32c2c' : '#c2872a'
+  const endColor = confirmed ? '#b7d2c2' : ineffective ? '#fb7185' : '#f2c982'
+  const endHalo = confirmed
+    ? 'rgba(183,210,194,.2)'
+    : ineffective
+      ? 'rgba(251,113,133,.2)'
+      : 'rgba(242,201,130,.2)'
 
   return (
     <article style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
       {/* The dark timeline block — the state machine, drawn. */}
       <div
         style={{
-          background: 'var(--color-ink)',
+          background: 'var(--surface-raised)',
+          border: '1px solid var(--line)',
           borderRadius: 12,
           padding: '20px 22px',
           display: 'flex',
@@ -188,8 +194,8 @@ function HealCard({ heal }: { heal: HealEvent }) {
                     height: isEnd ? 11 : 8,
                     borderRadius: '50%',
                     flex: 'none',
-                    background: reached ? (isEnd ? endColor : 'var(--color-paper)') : 'rgba(244,241,236,.2)',
-                    boxShadow: isEnd ? `0 0 0 4px ${endColor}33` : undefined,
+                    background: reached ? (isEnd ? endColor : 'var(--color-rust)') : 'rgba(226,232,245,.2)',
+                    boxShadow: isEnd ? `0 0 0 4px ${endHalo}` : undefined,
                   }}
                 />
                 {i < TRACK.length - 1 && (
@@ -197,7 +203,7 @@ function HealCard({ heal }: { heal: HealEvent }) {
                     style={{
                       flex: 1,
                       height: 1.5,
-                      background: i < reachedIndex ? 'rgba(244,241,236,.55)' : 'rgba(244,241,236,.15)',
+                      background: i < reachedIndex ? 'rgba(183,210,194,.48)' : 'rgba(226,232,245,.15)',
                     }}
                   />
                 )}
@@ -216,7 +222,7 @@ function HealCard({ heal }: { heal: HealEvent }) {
                 fontSize: 9,
                 letterSpacing: '.08em',
                 textTransform: 'uppercase',
-                color: i === reachedIndex ? endColor : i < reachedIndex ? 'var(--on-dark-dim)' : 'rgba(244,241,236,.2)',
+                color: i === reachedIndex ? endColor : i < reachedIndex ? 'var(--on-dark-dim)' : 'rgba(226,232,245,.38)',
               }}
             >
               {i === TRACK.length - 1 && !confirmed ? '' : state.toLowerCase()}
@@ -240,7 +246,7 @@ function HealCard({ heal }: { heal: HealEvent }) {
               fontSize: 11.5,
               lineHeight: 1.75,
               background: 'var(--color-paper-3)',
-              border: '1px solid rgba(20,18,15,.08)',
+              border: '1px solid var(--line-2)',
               borderRadius: 8,
               padding: '13px 14px',
               display: 'flex',
@@ -271,7 +277,7 @@ function HealCard({ heal }: { heal: HealEvent }) {
             <div
               style={{
                 background: 'var(--color-paper-3)',
-                border: '1px solid rgba(20,18,15,.08)',
+                border: '1px solid var(--line-2)',
                 borderRadius: 8,
                 padding: '13px 14px',
                 display: 'flex',
@@ -288,7 +294,7 @@ function HealCard({ heal }: { heal: HealEvent }) {
               <span className="eyebrow" style={{ letterSpacing: '.1em', paddingTop: 4 }}>
                 + observed failure
               </span>
-              <span className="mono" style={{ fontSize: 11.5, lineHeight: 1.6, color: '#a32c2c', textWrap: 'pretty' }}>
+              <span className="mono" style={{ fontSize: 11.5, lineHeight: 1.6, color: 'var(--color-alarm)', textWrap: 'pretty' }}>
                 {failureOf(heal.symptom)}
               </span>
             </div>
@@ -298,11 +304,11 @@ function HealCard({ heal }: { heal: HealEvent }) {
             <h2 style={{ margin: 0, fontSize: 13.5, fontWeight: 600 }}>Outcome</h2>
             <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
               <Pill state={confirmed ? 'HEALED' : 'QUARANTINED'} />
-              <span className="mono" style={{ fontSize: 10.5, color: 'var(--color-mute-3)' }}>
+              <span className="mono" style={{ fontSize: 10.5, color: 'var(--color-mute-2)' }}>
                 attempt {heal.attempt} · verdict {heal.verdict ?? 'pending'}
               </span>
             </div>
-            <p style={{ margin: 0, fontSize: 12.5, lineHeight: 1.55, color: 'var(--color-mute-2)', textWrap: 'pretty' }}>
+            <p style={{ margin: 0, fontSize: 12.5, lineHeight: 1.55, color: 'var(--color-mute)', textWrap: 'pretty' }}>
               {confirmed
                 ? 'The preview met the field contract, the fix was approved, and a production run afterwards confirmed it.'
                 : ineffective
@@ -334,11 +340,11 @@ function DiffLine({
       <span style={{ flex: 1, minWidth: 0, color: 'var(--color-mute-3)', overflow: 'hidden', textOverflow: 'ellipsis' }}>
         {label}
       </span>
-      <span className="tnum" style={{ width: 78, textAlign: 'right', color: bad ? '#a32c2c' : 'var(--color-mute)' }}>
+      <span className="tnum" style={{ width: 78, textAlign: 'right', color: bad ? 'var(--color-alarm)' : 'var(--color-ink-2)' }}>
         {before ?? '—'}
       </span>
-      <span style={{ color: 'var(--color-mute-4)' }}>→</span>
-      <span className="tnum" style={{ width: 78, textAlign: 'right', color: good ? '#2f6b4f' : 'var(--color-ink)' }}>
+      <span style={{ color: 'var(--color-mute-2)' }}>→</span>
+      <span className="tnum" style={{ width: 78, textAlign: 'right', color: good ? 'var(--color-rust)' : 'var(--color-ink-2)' }}>
         {after ?? '—'}
       </span>
     </span>
