@@ -1,6 +1,6 @@
 {
   "date": "2026-08-21",
-  "generatedAt": "2026-08-21T19:10:29.257Z",
+  "generatedAt": "2026-12-26T19:58:34.706Z",
   "headline": "Friday 21 August — 4 accounts moved overnight",
   "entries": [
     {
@@ -8,9 +8,9 @@
         "targetId": "hightouch",
         "name": "Hightouch",
         "domain": "hightouch.com",
-        "score": 58,
+        "score": 116,
         "previousScore": 0,
-        "delta": 58,
+        "delta": 116,
         "fit": 1,
         "fitBreakdown": [
           {
@@ -54,6 +54,40 @@
             "freshness": 0.9599767893556228,
             "contribution": 32.44721548022005,
             "event": {
+              "id": "sig_my4udxqp_5",
+              "signalId": "enterprise_readiness",
+              "targetId": "hightouch",
+              "firedAt": "2026-08-21T04:12:00.000Z",
+              "weight": 26,
+              "evidence": [
+                {
+                  "id": "ev_my4udxqp_4",
+                  "collectorId": "c_3d71bb",
+                  "signalId": "enterprise_readiness",
+                  "targetId": "hightouch",
+                  "sourceUrl": "https://hightouch.com/security",
+                  "scrapedAt": "2026-08-21T04:12:00.000Z",
+                  "sentence": "Published a SOC 2 Type II badge on 2026-08-21",
+                  "fields": {
+                    "name": "SOC 2 Type II",
+                    "status": "Certified",
+                    "match": "SOC 2",
+                    "value": "SOC 2 Type II",
+                    "observed_at": "2026-08-21"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "signalId": "enterprise_readiness",
+            "signalName": "Enterprise Readiness",
+            "firedAt": "2026-08-21T04:12:00.000Z",
+            "raw": 26,
+            "multiplier": 1.3,
+            "freshness": 0.9599767893556228,
+            "contribution": 32.44721548022005,
+            "event": {
               "id": "sig_mt2vg3nt_5",
               "signalId": "enterprise_readiness",
               "targetId": "hightouch",
@@ -73,6 +107,43 @@
                     "status": "Certified",
                     "match": "SOC 2",
                     "value": "SOC 2 Type II",
+                    "observed_at": "2026-08-21"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "signalId": "building_the_function",
+            "signalName": "Building the Function",
+            "firedAt": "2026-08-21T04:12:00.000Z",
+            "raw": 22,
+            "multiplier": 1.2,
+            "freshness": 0.9599767893556228,
+            "contribution": 25.34338723898844,
+            "event": {
+              "id": "sig_my4udxqz_7",
+              "signalId": "building_the_function",
+              "targetId": "hightouch",
+              "firedAt": "2026-08-21T04:12:00.000Z",
+              "weight": 22,
+              "evidence": [
+                {
+                  "id": "ev_my4udxqz_6",
+                  "collectorId": null,
+                  "signalId": "building_the_function",
+                  "targetId": "hightouch",
+                  "sourceUrl": "https://hightouch.com/",
+                  "scrapedAt": "2026-08-21T04:12:00.000Z",
+                  "sentence": "Posted \"GTM Engineer\" on 2026-08-20",
+                  "fields": {
+                    "title": "GTM Engineer",
+                    "department": "Revenue",
+                    "location": "Remote",
+                    "description": "Build and own the go-to-market data stack on Snowflake and dbt.",
+                    "posted_at": "2026-08-20",
+                    "match": "GTM Engineer",
+                    "value": "GTM Engineer",
                     "observed_at": "2026-08-21"
                   }
                 }
@@ -117,9 +188,43 @@
             }
           }
         ],
-        "eventCount": 2
+        "eventCount": 4
       },
       "overnight": [
+        {
+          "signalId": "enterprise_readiness",
+          "signalName": "Enterprise Readiness",
+          "firedAt": "2026-08-21T04:12:00.000Z",
+          "raw": 26,
+          "multiplier": 1.3,
+          "freshness": 0.9599767893556228,
+          "contribution": 32.44721548022005,
+          "event": {
+            "id": "sig_my4udxqp_5",
+            "signalId": "enterprise_readiness",
+            "targetId": "hightouch",
+            "firedAt": "2026-08-21T04:12:00.000Z",
+            "weight": 26,
+            "evidence": [
+              {
+                "id": "ev_my4udxqp_4",
+                "collectorId": "c_3d71bb",
+                "signalId": "enterprise_readiness",
+                "targetId": "hightouch",
+                "sourceUrl": "https://hightouch.com/security",
+                "scrapedAt": "2026-08-21T04:12:00.000Z",
+                "sentence": "Published a SOC 2 Type II badge on 2026-08-21",
+                "fields": {
+                  "name": "SOC 2 Type II",
+                  "status": "Certified",
+                  "match": "SOC 2",
+                  "value": "SOC 2 Type II",
+                  "observed_at": "2026-08-21"
+                }
+              }
+            ]
+          }
+        },
         {
           "signalId": "enterprise_readiness",
           "signalName": "Enterprise Readiness",
@@ -148,6 +253,43 @@
                   "status": "Certified",
                   "match": "SOC 2",
                   "value": "SOC 2 Type II",
+                  "observed_at": "2026-08-21"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "signalId": "building_the_function",
+          "signalName": "Building the Function",
+          "firedAt": "2026-08-21T04:12:00.000Z",
+          "raw": 22,
+          "multiplier": 1.2,
+          "freshness": 0.9599767893556228,
+          "contribution": 25.34338723898844,
+          "event": {
+            "id": "sig_my4udxqz_7",
+            "signalId": "building_the_function",
+            "targetId": "hightouch",
+            "firedAt": "2026-08-21T04:12:00.000Z",
+            "weight": 22,
+            "evidence": [
+              {
+                "id": "ev_my4udxqz_6",
+                "collectorId": null,
+                "signalId": "building_the_function",
+                "targetId": "hightouch",
+                "sourceUrl": "https://hightouch.com/",
+                "scrapedAt": "2026-08-21T04:12:00.000Z",
+                "sentence": "Posted \"GTM Engineer\" on 2026-08-20",
+                "fields": {
+                  "title": "GTM Engineer",
+                  "department": "Revenue",
+                  "location": "Remote",
+                  "description": "Build and own the go-to-market data stack on Snowflake and dbt.",
+                  "posted_at": "2026-08-20",
+                  "match": "GTM Engineer",
+                  "value": "GTM Engineer",
                   "observed_at": "2026-08-21"
                 }
               }
@@ -199,9 +341,9 @@
         "targetId": "zluri",
         "name": "Zluri",
         "domain": "zluri.com",
-        "score": 53,
+        "score": 105,
         "previousScore": 0,
-        "delta": 53,
+        "delta": 105,
         "fit": 0.8,
         "fitBreakdown": [
           {
@@ -236,6 +378,41 @@
           }
         ],
         "signals": [
+          {
+            "signalId": "moving_upmarket",
+            "signalName": "Moving Upmarket",
+            "firedAt": "2026-08-21T04:12:00.000Z",
+            "raw": 30,
+            "multiplier": 1.4,
+            "freshness": 0.9599767893556228,
+            "contribution": 40.319025152936156,
+            "event": {
+              "id": "sig_my4udxq4_1",
+              "signalId": "moving_upmarket",
+              "targetId": "zluri",
+              "firedAt": "2026-08-21T04:12:00.000Z",
+              "weight": 30,
+              "evidence": [
+                {
+                  "id": "ev_my4udxq4_0",
+                  "collectorId": "c_8f2a91",
+                  "signalId": "moving_upmarket",
+                  "targetId": "zluri",
+                  "sourceUrl": "https://zluri.com/pricing",
+                  "scrapedAt": "2026-08-21T04:12:00.000Z",
+                  "sentence": "New Enterprise tier appeared with \"Contact sales\" on 2026-08-21",
+                  "fields": {
+                    "name": "Enterprise",
+                    "price": "Custom",
+                    "cta": "Contact sales",
+                    "match": "Enterprise",
+                    "value": "Enterprise",
+                    "observed_at": "2026-08-21"
+                  }
+                }
+              ]
+            }
+          },
           {
             "signalId": "moving_upmarket",
             "signalName": "Moving Upmarket",
@@ -280,6 +457,43 @@
             "freshness": 0.9599767893556228,
             "contribution": 25.34338723898844,
             "event": {
+              "id": "sig_my4udxqh_3",
+              "signalId": "building_the_function",
+              "targetId": "zluri",
+              "firedAt": "2026-08-21T04:12:00.000Z",
+              "weight": 22,
+              "evidence": [
+                {
+                  "id": "ev_my4udxqg_2",
+                  "collectorId": null,
+                  "signalId": "building_the_function",
+                  "targetId": "zluri",
+                  "sourceUrl": "https://zluri.com/",
+                  "scrapedAt": "2026-08-21T04:12:00.000Z",
+                  "sentence": "Posted \"Senior RevOps Manager\" on 2026-08-18",
+                  "fields": {
+                    "title": "Senior RevOps Manager",
+                    "department": "Revenue",
+                    "location": "Remote",
+                    "description": "Own the revenue stack end to end, including Salesforce and dbt models.",
+                    "posted_at": "2026-08-18",
+                    "match": "RevOps",
+                    "value": "Senior RevOps Manager",
+                    "observed_at": "2026-08-21"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "signalId": "building_the_function",
+            "signalName": "Building the Function",
+            "firedAt": "2026-08-21T04:12:00.000Z",
+            "raw": 22,
+            "multiplier": 1.2,
+            "freshness": 0.9599767893556228,
+            "contribution": 25.34338723898844,
+            "event": {
               "id": "sig_mt2vg3no_3",
               "signalId": "building_the_function",
               "targetId": "zluri",
@@ -309,9 +523,44 @@
             }
           }
         ],
-        "eventCount": 2
+        "eventCount": 4
       },
       "overnight": [
+        {
+          "signalId": "moving_upmarket",
+          "signalName": "Moving Upmarket",
+          "firedAt": "2026-08-21T04:12:00.000Z",
+          "raw": 30,
+          "multiplier": 1.4,
+          "freshness": 0.9599767893556228,
+          "contribution": 40.319025152936156,
+          "event": {
+            "id": "sig_my4udxq4_1",
+            "signalId": "moving_upmarket",
+            "targetId": "zluri",
+            "firedAt": "2026-08-21T04:12:00.000Z",
+            "weight": 30,
+            "evidence": [
+              {
+                "id": "ev_my4udxq4_0",
+                "collectorId": "c_8f2a91",
+                "signalId": "moving_upmarket",
+                "targetId": "zluri",
+                "sourceUrl": "https://zluri.com/pricing",
+                "scrapedAt": "2026-08-21T04:12:00.000Z",
+                "sentence": "New Enterprise tier appeared with \"Contact sales\" on 2026-08-21",
+                "fields": {
+                  "name": "Enterprise",
+                  "price": "Custom",
+                  "cta": "Contact sales",
+                  "match": "Enterprise",
+                  "value": "Enterprise",
+                  "observed_at": "2026-08-21"
+                }
+              }
+            ]
+          }
+        },
         {
           "signalId": "moving_upmarket",
           "signalName": "Moving Upmarket",
@@ -341,6 +590,43 @@
                   "cta": "Contact sales",
                   "match": "Enterprise",
                   "value": "Enterprise",
+                  "observed_at": "2026-08-21"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "signalId": "building_the_function",
+          "signalName": "Building the Function",
+          "firedAt": "2026-08-21T04:12:00.000Z",
+          "raw": 22,
+          "multiplier": 1.2,
+          "freshness": 0.9599767893556228,
+          "contribution": 25.34338723898844,
+          "event": {
+            "id": "sig_my4udxqh_3",
+            "signalId": "building_the_function",
+            "targetId": "zluri",
+            "firedAt": "2026-08-21T04:12:00.000Z",
+            "weight": 22,
+            "evidence": [
+              {
+                "id": "ev_my4udxqg_2",
+                "collectorId": null,
+                "signalId": "building_the_function",
+                "targetId": "zluri",
+                "sourceUrl": "https://zluri.com/",
+                "scrapedAt": "2026-08-21T04:12:00.000Z",
+                "sentence": "Posted \"Senior RevOps Manager\" on 2026-08-18",
+                "fields": {
+                  "title": "Senior RevOps Manager",
+                  "department": "Revenue",
+                  "location": "Remote",
+                  "description": "Own the revenue stack end to end, including Salesforce and dbt models.",
+                  "posted_at": "2026-08-18",
+                  "match": "RevOps",
+                  "value": "Senior RevOps Manager",
                   "observed_at": "2026-08-21"
                 }
               }
@@ -392,9 +678,9 @@
         "targetId": "supabase",
         "name": "Supabase",
         "domain": "supabase.com",
-        "score": 40,
+        "score": 81,
         "previousScore": 0,
-        "delta": 40,
+        "delta": 81,
         "fit": 1,
         "fitBreakdown": [
           {
@@ -438,6 +724,41 @@
             "freshness": 0.9599767893556228,
             "contribution": 40.319025152936156,
             "event": {
+              "id": "sig_my4udxr9_9",
+              "signalId": "moving_upmarket",
+              "targetId": "supabase",
+              "firedAt": "2026-08-21T04:12:00.000Z",
+              "weight": 30,
+              "evidence": [
+                {
+                  "id": "ev_my4udxr9_8",
+                  "collectorId": "c_mt2tgjmm9mzvu9rjb",
+                  "signalId": "moving_upmarket",
+                  "targetId": "supabase",
+                  "sourceUrl": "https://supabase.com/pricing",
+                  "scrapedAt": "2026-08-21T04:12:00.000Z",
+                  "sentence": "New Enterprise tier appeared with \"Contact sales\" on 2026-08-21",
+                  "fields": {
+                    "name": "Enterprise",
+                    "price": "Custom",
+                    "cta": "Contact sales",
+                    "match": "Enterprise",
+                    "value": "Enterprise",
+                    "observed_at": "2026-08-21"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "signalId": "moving_upmarket",
+            "signalName": "Moving Upmarket",
+            "firedAt": "2026-08-21T04:12:00.000Z",
+            "raw": 30,
+            "multiplier": 1.4,
+            "freshness": 0.9599767893556228,
+            "contribution": 40.319025152936156,
+            "event": {
               "id": "sig_mt2vg3o3_9",
               "signalId": "moving_upmarket",
               "targetId": "supabase",
@@ -465,9 +786,44 @@
             }
           }
         ],
-        "eventCount": 1
+        "eventCount": 2
       },
       "overnight": [
+        {
+          "signalId": "moving_upmarket",
+          "signalName": "Moving Upmarket",
+          "firedAt": "2026-08-21T04:12:00.000Z",
+          "raw": 30,
+          "multiplier": 1.4,
+          "freshness": 0.9599767893556228,
+          "contribution": 40.319025152936156,
+          "event": {
+            "id": "sig_my4udxr9_9",
+            "signalId": "moving_upmarket",
+            "targetId": "supabase",
+            "firedAt": "2026-08-21T04:12:00.000Z",
+            "weight": 30,
+            "evidence": [
+              {
+                "id": "ev_my4udxr9_8",
+                "collectorId": "c_mt2tgjmm9mzvu9rjb",
+                "signalId": "moving_upmarket",
+                "targetId": "supabase",
+                "sourceUrl": "https://supabase.com/pricing",
+                "scrapedAt": "2026-08-21T04:12:00.000Z",
+                "sentence": "New Enterprise tier appeared with \"Contact sales\" on 2026-08-21",
+                "fields": {
+                  "name": "Enterprise",
+                  "price": "Custom",
+                  "cta": "Contact sales",
+                  "match": "Enterprise",
+                  "value": "Enterprise",
+                  "observed_at": "2026-08-21"
+                }
+              }
+            ]
+          }
+        },
         {
           "signalId": "moving_upmarket",
           "signalName": "Moving Upmarket",
@@ -504,16 +860,16 @@
           }
         }
       ],
-      "hasBlockedEvidence": true
+      "hasBlockedEvidence": false
     },
     {
       "account": {
         "targetId": "clerk",
         "name": "Clerk",
         "domain": "clerk.com",
-        "score": 35,
+        "score": 69,
         "previousScore": 0,
-        "delta": 35,
+        "delta": 69,
         "fit": 0.8,
         "fitBreakdown": [
           {
@@ -557,6 +913,39 @@
             "freshness": 0.9599767893556228,
             "contribution": 23.039442944534947,
             "event": {
+              "id": "sig_my4udxrk_b",
+              "signalId": "price_change",
+              "targetId": "clerk",
+              "firedAt": "2026-08-21T04:12:00.000Z",
+              "weight": 24,
+              "evidence": [
+                {
+                  "id": "ev_my4udxrk_a",
+                  "collectorId": "c_mt2tglauwtt6klw9q",
+                  "signalId": "price_change",
+                  "targetId": "clerk",
+                  "sourceUrl": "https://clerk.com/pricing",
+                  "scrapedAt": "2026-08-21T04:12:00.000Z",
+                  "sentence": "Pro moved from $25 to $29 on 2026-08-21",
+                  "fields": {
+                    "name": "Pro",
+                    "price_before": "$25",
+                    "price": "$29",
+                    "observed_at": "2026-08-21"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "signalId": "price_change",
+            "signalName": "Price Change",
+            "firedAt": "2026-08-21T04:12:00.000Z",
+            "raw": 24,
+            "multiplier": 1,
+            "freshness": 0.9599767893556228,
+            "contribution": 23.039442944534947,
+            "event": {
               "id": "sig_mt2vg3oa_b",
               "signalId": "price_change",
               "targetId": "clerk",
@@ -575,6 +964,40 @@
                     "name": "Pro",
                     "price_before": "$25",
                     "price": "$29",
+                    "observed_at": "2026-08-21"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "signalId": "leadership_change",
+            "signalName": "Leadership Change",
+            "firedAt": "2026-08-21T04:12:00.000Z",
+            "raw": 21,
+            "multiplier": 1,
+            "freshness": 0.9599767893556228,
+            "contribution": 20.159512576468078,
+            "event": {
+              "id": "sig_my4udxrw_d",
+              "signalId": "leadership_change",
+              "targetId": "clerk",
+              "firedAt": "2026-08-21T04:12:00.000Z",
+              "weight": 21,
+              "evidence": [
+                {
+                  "id": "ev_my4udxrw_c",
+                  "collectorId": "c_9a4c02",
+                  "signalId": "leadership_change",
+                  "targetId": "clerk",
+                  "sourceUrl": "https://clerk.com/about",
+                  "scrapedAt": "2026-08-21T04:12:00.000Z",
+                  "sentence": "A VP of Revenue seat appeared on the leadership page on 2026-08-21",
+                  "fields": {
+                    "title": "VP of Revenue",
+                    "function": "Revenue",
+                    "match": "VP of Revenue",
+                    "value": "VP of Revenue",
                     "observed_at": "2026-08-21"
                   }
                 }
@@ -616,9 +1039,42 @@
             }
           }
         ],
-        "eventCount": 2
+        "eventCount": 4
       },
       "overnight": [
+        {
+          "signalId": "price_change",
+          "signalName": "Price Change",
+          "firedAt": "2026-08-21T04:12:00.000Z",
+          "raw": 24,
+          "multiplier": 1,
+          "freshness": 0.9599767893556228,
+          "contribution": 23.039442944534947,
+          "event": {
+            "id": "sig_my4udxrk_b",
+            "signalId": "price_change",
+            "targetId": "clerk",
+            "firedAt": "2026-08-21T04:12:00.000Z",
+            "weight": 24,
+            "evidence": [
+              {
+                "id": "ev_my4udxrk_a",
+                "collectorId": "c_mt2tglauwtt6klw9q",
+                "signalId": "price_change",
+                "targetId": "clerk",
+                "sourceUrl": "https://clerk.com/pricing",
+                "scrapedAt": "2026-08-21T04:12:00.000Z",
+                "sentence": "Pro moved from $25 to $29 on 2026-08-21",
+                "fields": {
+                  "name": "Pro",
+                  "price_before": "$25",
+                  "price": "$29",
+                  "observed_at": "2026-08-21"
+                }
+              }
+            ]
+          }
+        },
         {
           "signalId": "price_change",
           "signalName": "Price Change",
@@ -661,6 +1117,40 @@
           "freshness": 0.9599767893556228,
           "contribution": 20.159512576468078,
           "event": {
+            "id": "sig_my4udxrw_d",
+            "signalId": "leadership_change",
+            "targetId": "clerk",
+            "firedAt": "2026-08-21T04:12:00.000Z",
+            "weight": 21,
+            "evidence": [
+              {
+                "id": "ev_my4udxrw_c",
+                "collectorId": "c_9a4c02",
+                "signalId": "leadership_change",
+                "targetId": "clerk",
+                "sourceUrl": "https://clerk.com/about",
+                "scrapedAt": "2026-08-21T04:12:00.000Z",
+                "sentence": "A VP of Revenue seat appeared on the leadership page on 2026-08-21",
+                "fields": {
+                  "title": "VP of Revenue",
+                  "function": "Revenue",
+                  "match": "VP of Revenue",
+                  "value": "VP of Revenue",
+                  "observed_at": "2026-08-21"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "signalId": "leadership_change",
+          "signalName": "Leadership Change",
+          "firedAt": "2026-08-21T04:12:00.000Z",
+          "raw": 21,
+          "multiplier": 1,
+          "freshness": 0.9599767893556228,
+          "contribution": 20.159512576468078,
+          "event": {
             "id": "sig_mt2vg3oh_d",
             "signalId": "leadership_change",
             "targetId": "clerk",
@@ -687,13 +1177,13 @@
           }
         }
       ],
-      "hasBlockedEvidence": true
+      "hasBlockedEvidence": false
     }
   ],
   "belowThreshold": 1,
   "totals": {
     "accountsMoved": 4,
-    "signalsFired": 7,
-    "evidenceItems": 7
+    "signalsFired": 14,
+    "evidenceItems": 14
   }
 }

@@ -13,7 +13,7 @@ import type { CollectorView, Meta } from '../lib/data'
  */
 
 const NAV = [
-  { num: '01', href: '/', label: 'Morning Brief' },
+  { num: '01', href: '/brief', label: 'Morning Brief' },
   { num: '02', href: '/discover', label: 'Find Accounts' },
   { num: '03', href: '/studio', label: 'Signal Studio' },
   { num: '04', href: '/accounts', label: 'Accounts' },
@@ -58,6 +58,7 @@ export function Sidebar({
 
   return (
     <aside
+      className="app-sidebar"
       style={{
         width: 236,
         flex: 'none',
@@ -71,7 +72,7 @@ export function Sidebar({
         height: '100vh',
       }}
     >
-      <Link href="/" style={{ padding: '0 20px 22px', display: 'flex', flexDirection: 'column', gap: 3, color: 'inherit' }}>
+      <Link href="/brief" className="app-brand" style={{ padding: '0 20px 22px', display: 'flex', flexDirection: 'column', gap: 3, color: 'inherit' }}>
         <span style={{ display: 'flex', alignItems: 'center', gap: 9 }}>
           <span
             style={{
@@ -79,7 +80,7 @@ export function Sidebar({
               height: 9,
               background: 'var(--color-rust)',
               borderRadius: '50%',
-              boxShadow: '0 0 0 4px rgba(184,68,42,.22)',
+              boxShadow: '0 0 0 4px rgba(183,210,194,.22)',
               flex: 'none',
             }}
           />
@@ -101,9 +102,9 @@ export function Sidebar({
         </span>
       </Link>
 
-      <nav style={{ display: 'flex', flexDirection: 'column', gap: 1, padding: '0 8px' }}>
+      <nav className="app-navigation" style={{ display: 'flex', flexDirection: 'column', gap: 1, padding: '0 8px' }}>
         {NAV.map((item) => {
-          const active = item.href === '/' ? pathname === '/' : pathname.startsWith(item.href)
+          const active = pathname === item.href || pathname.startsWith(`${item.href}/`)
           return (
             <Link
               key={item.href}
@@ -204,7 +205,7 @@ export function Sidebar({
             IW
           </span>
           <span style={{ display: 'flex', flexDirection: 'column', lineHeight: 1.25, minWidth: 0 }}>
-            <span style={{ fontSize: 11.5 }}>{meta.icp.name.split(' ').slice(0, 3).join(' ')}</span>
+            <span style={{ fontSize: 11.5 }}>Xrihnt</span>
             <span style={{ fontSize: 10, color: 'var(--on-dark-dim)' }}>
               {meta.targetCount} accounts watched
             </span>

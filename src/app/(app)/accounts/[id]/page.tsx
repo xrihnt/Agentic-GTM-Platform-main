@@ -42,7 +42,7 @@ export default async function AccountPage({ params }: { params: Promise<{ id: st
 
   return (
     <Page max={1120}>
-      <Link href="/" className="mono" style={{ fontSize: 11, color: 'var(--color-mute-3)' }}>
+      <Link href="/brief" className="mono" style={{ fontSize: 11, color: 'var(--color-mute-3)' }}>
         ← Morning Brief
       </Link>
 
@@ -86,7 +86,7 @@ export default async function AccountPage({ params }: { params: Promise<{ id: st
         <section
           style={{
             margin: '18px 0 12px', padding: '18px 20px',
-            background: 'rgba(184,68,42,.05)', border: '1px solid rgba(184,68,42,.2)',
+            background: 'rgba(183,210,194,.05)', border: '1px solid rgba(183,210,194,.2)',
             borderRadius: 11,
           }}
         >
@@ -339,7 +339,7 @@ function Browser({ chrome, label, labelColor, accent, children }: {
       <div style={{
         border: accent ? '2px solid var(--color-rust)' : '1px solid rgba(20,18,15,.12)',
         borderRadius: 11, overflow: 'hidden', background: '#fff',
-        boxShadow: accent ? '0 4px 18px rgba(184,68,42,.13)' : undefined,
+        boxShadow: accent ? '0 4px 18px rgba(183,210,194,.13)' : undefined,
       }}>
         <div style={{ height: 26, background: '#f0ede8', borderBottom: '1px solid rgba(20,18,15,.08)', display: 'flex', alignItems: 'center', gap: 8, padding: '0 10px' }}>
           <span style={{ display: 'flex', gap: 5 }}>

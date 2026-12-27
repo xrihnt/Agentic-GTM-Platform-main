@@ -126,7 +126,7 @@ export function SignalBuilder() {
             resize: 'vertical',
             border: '1px solid var(--color-rust)',
             background: '#fffdfa',
-            boxShadow: '0 0 0 3px rgba(184,68,42,.1)',
+            boxShadow: '0 0 0 3px rgba(183,210,194,.1)',
           }}
         />
       </Field>

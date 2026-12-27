@@ -93,6 +93,8 @@ npm run iw -- enrich  # read brand kits off each target's homepage
 
 To provision real collectors, put a key in `.env` (copy `.env.example`) or run `bdata login`, then `npm run iw:provision`.
 
+For deployment, set `SITE_URL` to the public HTTPS origin (for example, `https://example.com`) before building. This enables the canonical URL and absolute sitemap/robots links; the landing page stays indexable while workspace and demo routes are marked `noindex`.
+
 ## What is real and what is seeded
 
 Being explicit, because it matters:

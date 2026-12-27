@@ -7,6 +7,11 @@ export const metadata: Metadata = {
   title: 'Intent Watch — GTM signals',
   description:
     'Describe a buying signal in plain English and wake up to the companies that just showed it, with the campaign already drafted.',
+  robots: {
+    index: false,
+    follow: true,
+    googleBot: { index: false, follow: true },
+  },
 }
 
 /**
@@ -32,9 +37,9 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
         />
       </head>
       <body>
-        <div style={{ display: 'flex', minHeight: '100vh', background: 'var(--color-paper)' }}>
+        <div className="app-shell" style={{ display: 'flex', minHeight: '100vh', background: 'var(--color-paper)' }}>
           <Sidebar collectors={collectors} meta={meta} />
-          <main style={{ flex: 1, minWidth: 0 }}>{children}</main>
+          <main className="app-main" style={{ flex: 1, minWidth: 0 }}>{children}</main>
         </div>
       </body>
     </html>

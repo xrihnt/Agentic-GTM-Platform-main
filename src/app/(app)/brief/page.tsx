@@ -1,6 +1,6 @@
 import Link from 'next/link'
-import { getBrief, getMeta, getHeals, getAccounts } from '../../lib/data'
-import { Evidence, Page, Stat, Empty, Tag } from '../../components/ui'
+import { getBrief, getMeta, getHeals, getAccounts } from '../../../lib/data'
+import { Evidence, Page, Stat, Empty, Tag } from '../../../components/ui'
 
 /**
  * The Morning Brief — the daily surface.

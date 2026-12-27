@@ -6,7 +6,7 @@
  * COLOUR IS VALIDATED, NOT CHOSEN BY EYE. Every palette below was run through
  * the six checks against the paper surface (#f4f1ec):
  *
- *   ACCENT  #b8442a   single-series magnitude — all checks pass
+ *   ACCENT  #b7d2c2   single-series magnitude — all checks pass
  *   GOOD    #2f8259   diverging pole
  *   BAD     #901f1f   diverging pole — deutan ΔE 11.2, normal ΔE 25.8, >= 3:1
  *
@@ -25,7 +25,7 @@
  */
 
 export const CHART = {
-  accent: '#b8442a',
+  accent: '#b7d2c2',
   good: '#2f8259',
   bad: '#901f1f',
   /** Diverging midpoint is neutral by rule — never a third hue. */

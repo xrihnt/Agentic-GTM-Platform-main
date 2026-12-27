@@ -56,7 +56,7 @@ export function Pill({ state }: { state: HealthState | 'UNKNOWN' }) {
 export function Tag({ text, tone = 'neutral' }: { text: string; tone?: 'neutral' | 'rust' | 'green' }) {
   const tones = {
     neutral: { fg: '#6f6a60', bg: 'rgba(20,18,15,.06)' },
-    rust: { fg: '#b8442a', bg: 'rgba(184,68,42,.1)' },
+    rust: { fg: 'var(--color-rust-deep)', bg: 'var(--accent-soft)' },
     green: { fg: '#2f6b4f', bg: 'rgba(47,107,79,.1)' },
   }[tone]
   return (
@@ -106,7 +106,7 @@ export function Stat({
   subTone?: 'green' | 'rust' | 'mute'
 }) {
   const color =
-    subTone === 'green' ? '#2f6b4f' : subTone === 'rust' ? '#b8442a' : 'var(--color-mute-2)'
+    subTone === 'green' ? '#2f6b4f' : subTone === 'rust' ? 'var(--color-rust-deep)' : 'var(--color-mute-2)'
   return (
     <div
       className="card"
