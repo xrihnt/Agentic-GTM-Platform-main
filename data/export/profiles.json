@@ -1,16 +1,46 @@
 {
-  "generatedAt": "2026-08-21T23:59:59.999Z",
+  "generatedAt": "2026-12-27T11:09:51.212Z",
   "profiles": {
     "posthog": {
       "positioning": "PostHog automatically diagnoses problems, fixes bugs, and generates pull requests – all without you having to prompt it.",
       "category": null,
-      "openRoles": null,
-      "hiringFocus": [],
-      "footprint": [],
-      "techStack": [],
+      "openRoles": 6,
+      "hiringFocus": [
+        {
+          "name": "Engineering",
+          "count": 2
+        },
+        {
+          "name": "People & Ops",
+          "count": 1
+        },
+        {
+          "name": "Product Management",
+          "count": 1
+        },
+        {
+          "name": "Finance",
+          "count": 1
+        },
+        {
+          "name": "Sales & Customer Success",
+          "count": 1
+        }
+      ],
+      "footprint": [
+        "Remote",
+        "Hybrid (UK)",
+        "Remote (US)"
+      ],
+      "techStack": [
+        "Kubernetes",
+        "Terraform",
+        "Segment",
+        "Salesforce"
+      ],
       "buyingRoles": [],
       "compliance": [],
-      "stage": null,
+      "stage": "Growing steadily, weighted toward Engineering",
       "whyNow": []
     },
     "cal": {
@@ -28,27 +58,96 @@
     "supabase": {
       "positioning": "Build production-grade applications with a Postgres database, Authentication, instant APIs, Realtime, Functions, Storage and Vector embeddings. Start for free.",
       "category": null,
-      "openRoles": null,
-      "hiringFocus": [],
-      "footprint": [],
-      "techStack": [],
-      "buyingRoles": [],
+      "openRoles": 77,
+      "hiringFocus": [
+        {
+          "name": "Engineering",
+          "count": 34
+        },
+        {
+          "name": "Support",
+          "count": 12
+        },
+        {
+          "name": "Marketing",
+          "count": 6
+        },
+        {
+          "name": "Operations",
+          "count": 5
+        },
+        {
+          "name": "Success",
+          "count": 5
+        }
+      ],
+      "footprint": [
+        "Remote, AMER",
+        "Remote, Global",
+        "Remote, EMEA",
+        "Remote, APAC",
+        "Remote, San Francisco, CA, US",
+        "Remote, Japan"
+      ],
+      "techStack": [
+        "Postgres",
+        "BigQuery",
+        "HubSpot",
+        "Stripe",
+        "Kubernetes",
+        "Terraform",
+        "Redis",
+        "Segment",
+        "dbt",
+        "ClickHouse"
+      ],
+      "buyingRoles": [
+        "Partnerships",
+        "Security & Compliance"
+      ],
       "compliance": [],
-      "stage": null,
-      "whyNow": [
-        "Their pricing page changed — the clearest public sign a company is repositioning who it sells to."
-      ]
+      "stage": "Scaling hard — a large, broad open-role count",
+      "whyNow": []
     },
     "resend": {
       "positioning": "The best way to reach humans instead of spam folders. Deliver transactional and marketing emails at scale.",
       "category": null,
-      "openRoles": null,
-      "hiringFocus": [],
-      "footprint": [],
-      "techStack": [],
-      "buyingRoles": [],
+      "openRoles": 15,
+      "hiringFocus": [
+        {
+          "name": "Engineering",
+          "count": 12
+        },
+        {
+          "name": "Operations",
+          "count": 2
+        },
+        {
+          "name": "Sales",
+          "count": 1
+        }
+      ],
+      "footprint": [
+        "Europe",
+        "Americas"
+      ],
+      "techStack": [
+        "Kubernetes",
+        "Terraform",
+        "Snowflake",
+        "Databricks",
+        "BigQuery",
+        "Redshift",
+        "dbt",
+        "Airflow",
+        "Fivetran",
+        "ClickHouse"
+      ],
+      "buyingRoles": [
+        "Security & Compliance"
+      ],
       "compliance": [],
-      "stage": null,
+      "stage": "Growing steadily, weighted toward Engineering",
       "whyNow": []
     },
     "dub": {
@@ -66,71 +165,159 @@
     "hightouch": {
       "positioning": "Hightouch is the Agentic Marketing Platform powered by the industry-leading Composable CDP: AI marketing that actually knows your brand, customers, and business.",
       "category": "Agentic Marketing Platform",
-      "openRoles": 2,
+      "openRoles": 1,
       "hiringFocus": [
         {
-          "name": "Field",
-          "count": 1
-        },
-        {
-          "name": "Revenue",
+          "name": "Engineering",
           "count": 1
         }
       ],
       "footprint": [
-        "Remote"
+        "San Francisco"
       ],
       "techStack": [
         "Snowflake",
-        "dbt"
+        "BigQuery",
+        "Salesforce",
+        "HubSpot",
+        "Marketo",
+        "Kafka"
       ],
-      "buyingRoles": [
-        "GTM Engineering"
-      ],
-      "compliance": [
-        "GDPR",
-        "SOC 2 Type II"
-      ],
+      "buyingRoles": [],
+      "compliance": [],
       "stage": "Hiring selectively — a handful of open roles",
-      "whyNow": [
-        "They published compliance evidence, which usually means enterprise deals are already in the pipeline.",
-        "They are hiring into the revenue function, so there is now an owner for this decision."
-      ]
+      "whyNow": []
     },
     "airbyte": {
       "positioning": "Airbyte is the open-source data integration platform: ELT pipelines into any warehouse, a context layer for AI agents, and 600+ connectors behind both.",
       "category": "open-source data integration platform",
-      "openRoles": null,
-      "hiringFocus": [],
-      "footprint": [],
-      "techStack": [],
+      "openRoles": 8,
+      "hiringFocus": [
+        {
+          "name": "Engineering",
+          "count": 4
+        },
+        {
+          "name": "Sales",
+          "count": 2
+        },
+        {
+          "name": "IT & Security",
+          "count": 1
+        },
+        {
+          "name": "Marketing",
+          "count": 1
+        }
+      ],
+      "footprint": [
+        "San Francisco",
+        "Toronto"
+      ],
+      "techStack": [
+        "Kafka",
+        "Postgres",
+        "Kubernetes",
+        "Terraform",
+        "Outreach"
+      ],
       "buyingRoles": [],
       "compliance": [],
-      "stage": null,
+      "stage": "Growing steadily, weighted toward Engineering",
       "whyNow": []
     },
     "metabase": {
       "positioning": "Metabase grounds every answer in your semantic layer — your metrics and business logic — so you can inspect the query behind it.",
       "category": null,
-      "openRoles": null,
-      "hiringFocus": [],
-      "footprint": [],
-      "techStack": [],
-      "buyingRoles": [],
+      "openRoles": 21,
+      "hiringFocus": [
+        {
+          "name": "Engineering",
+          "count": 7
+        },
+        {
+          "name": "Marketing and Growth",
+          "count": 5
+        },
+        {
+          "name": "Sales",
+          "count": 3
+        },
+        {
+          "name": "Success Engineering",
+          "count": 3
+        },
+        {
+          "name": "Product and Design",
+          "count": 2
+        }
+      ],
+      "footprint": [
+        "Remote-North & South America",
+        "Global Remote",
+        "Remote-US",
+        "Remote-EU"
+      ],
+      "techStack": [
+        "Redshift",
+        "dbt",
+        "Fivetran",
+        "Metabase",
+        "Postgres"
+      ],
+      "buyingRoles": [
+        "Partnerships",
+        "Security & Compliance"
+      ],
       "compliance": [],
-      "stage": null,
+      "stage": "Scaling — hiring across several functions at once",
       "whyNow": []
     },
     "vanta": {
       "positioning": "Vanta automates the complex and time-consuming process of SOC 2, HIPAA, ISO 27001, PCI, and GDPR compliance certification. Automate your security monitoring in weeks instead of mon",
       "category": null,
-      "openRoles": null,
-      "hiringFocus": [],
-      "footprint": [],
-      "techStack": [],
-      "buyingRoles": [],
+      "openRoles": 37,
+      "hiringFocus": [
+        {
+          "name": "Revenue",
+          "count": 30
+        },
+        {
+          "name": "Marketing",
+          "count": 3
+        },
+        {
+          "name": "Software Engineering",
+          "count": 2
+        },
+        {
+          "name": "Product Design",
+          "count": 1
+        },
+        {
+          "name": "People",
+          "count": 1
+        }
+      ],
+      "footprint": [
+        "London, UK",
+        "Dublin, Ireland",
+        "Remote U.S.",
+        "Tokyo, Japan",
+        "Sydney, Australia",
+        "Remote - Canada"
+      ],
+      "techStack": [
+        "Kubernetes",
+        "Salesforce",
+        "Outreach",
+        "Segment"
+      ],
+      "buyingRoles": [
+        "Security & Compliance"
+      ],
       "compliance": [],
-      "stage": null,
+      "stage": "Scaling — hiring across several functions at once",
       "whyNow": []
     },
     "retool": {
@@ -148,13 +335,36 @@
     "linear": {
       "positioning": "Purpose-built for planning and building products with AI agents.",
       "category": null,
-      "openRoles": null,
-      "hiringFocus": [],
-      "footprint": [],
-      "techStack": [],
+      "openRoles": 30,
+      "hiringFocus": [
+        {
+          "name": "GTM",
+          "count": 16
+        },
+        {
+          "name": "Product",
+          "count": 13
+        },
+        {
+          "name": "Operations",
+          "count": 1
+        }
+      ],
+      "footprint": [
+        "Europe",
+        "North America",
+        "London",
+        "Singapore"
+      ],
+      "techStack": [
+        "Postgres",
+        "Redis",
+        "Stripe",
+        "HubSpot"
+      ],
       "buyingRoles": [],
       "compliance": [],
-      "stage": null,
+      "stage": "Scaling — hiring across several functions at once",
       "whyNow": []
     },
     "neon": {
@@ -172,29 +382,50 @@
     "railway": {
       "positioning": "Railway is a full-stack cloud for deploying web apps, servers, databases, and more with automatic scaling, monitoring, and security.",
       "category": "full-stack cloud for deploying web apps, servers, database",
-      "openRoles": null,
-      "hiringFocus": [],
-      "footprint": [],
-      "techStack": [],
+      "openRoles": 7,
+      "hiringFocus": [
+        {
+          "name": "Platform",
+          "count": 5
+        },
+        {
+          "name": "Product",
+          "count": 2
+        }
+      ],
+      "footprint": [
+        "Global",
+        "Remote (United States)"
+      ],
+      "techStack": [
+        "ClickHouse",
+        "Postgres",
+        "Terraform",
+        "Stripe"
+      ],
       "buyingRoles": [],
       "compliance": [],
-      "stage": null,
+      "stage": "Growing steadily, weighted toward Platform",
       "whyNow": []
     },
     "clerk": {
       "positioning": "The easiest way to add authentication and user management to your application. Purpose-built for React, Next.js, Remix, and “The Modern Web”.",
       "category": null,
-      "openRoles": null,
-      "hiringFocus": [],
-      "footprint": [],
+      "openRoles": 1,
+      "hiringFocus": [
+        {
+          "name": "Developer success",
+          "count": 1
+        }
+      ],
+      "footprint": [
+        "Remote or In-Office in San Francisco"
+      ],
       "techStack": [],
       "buyingRoles": [],
       "compliance": [],
-      "stage": null,
-      "whyNow": [
-        "Their pricing page changed — the clearest public sign a company is repositioning who it sells to.",
-        "A new leadership seat appeared, and new leaders re-open closed vendor decisions."
-      ]
+      "stage": "Hiring selectively — a handful of open roles",
+      "whyNow": []
     },
     "unkey": {
       "positioning": "Unkey brings API deployment, gateways, and observability into one platform.",
@@ -211,36 +442,6 @@
     "trigger": {
       "positioning": "Trigger.dev is the open source platform for building AI workflows in TypeScript. Long-running tasks with retries, queues, observability, and elastic scaling.",
       "category": "open source platform",
-      "openRoles": 2,
-      "hiringFocus": [
-        {
-          "name": "Engineering",
-          "count": 1
-        },
-        {
-          "name": "Data",
-          "count": 1
-        }
-      ],
-      "footprint": [
-        "Remote"
-      ],
-      "techStack": [
-        "Postgres",
-        "Redis",
-        "Snowflake",
-        "dbt"
-      ],
-      "buyingRoles": [],
-      "compliance": [],
-      "stage": "Hiring selectively — a handful of open roles",
-      "whyNow": [
-        "Their job descriptions name Postgres, Redis, Snowflake — a stack they are actively building on."
-      ]
-    },
-    "inngest": {
-      "positioning": "Build reliable background jobs, workflows, and AI agents without extra infrastructure. Automatic retries, flow control, and step-level observability.",
-      "category": null,
       "openRoles": null,
       "hiringFocus": [],
       "footprint": [],
@@ -250,40 +451,47 @@
       "stage": null,
       "whyNow": []
     },
-    "zluri": {
-      "positioning": "Zluri helps enterprise security and IT teams govern identities, automate access reviews, and enforce least privilege. Get a demo.",
+    "inngest": {
+      "positioning": "Build reliable background jobs, workflows, and AI agents without extra infrastructure. Automatic retries, flow control, and step-level observability.",
       "category": null,
       "openRoles": 3,
       "hiringFocus": [
         {
-          "name": "Sales",
-          "count": 1
+          "name": "Engineering",
+          "count": 2
         },
         {
-          "name": "Design",
-          "count": 1
-        },
-        {
-          "name": "Revenue",
+          "name": "Solutions Engineering",
           "count": 1
         }
       ],
       "footprint": [
-        "Remote"
+        "US/San Francisco"
       ],
       "techStack": [
-        "dbt",
-        "Salesforce"
+        "ClickHouse",
+        "Kafka",
+        "Kubernetes",
+        "Postgres",
+        "Redis",
+        "Terraform"
       ],
-      "buyingRoles": [
-        "Head of RevOps"
-      ],
+      "buyingRoles": [],
       "compliance": [],
       "stage": "Hiring selectively — a handful of open roles",
-      "whyNow": [
-        "Their pricing page changed — the clearest public sign a company is repositioning who it sells to.",
-        "They are hiring into the revenue function, so there is now an owner for this decision."
-      ]
+      "whyNow": []
+    },
+    "zluri": {
+      "positioning": "Zluri helps enterprise security and IT teams govern identities, automate access reviews, and enforce least privilege. Get a demo.",
+      "category": null,
+      "openRoles": null,
+      "hiringFocus": [],
+      "footprint": [],
+      "techStack": [],
+      "buyingRoles": [],
+      "compliance": [],
+      "stage": null,
+      "whyNow": []
     },
     "pylon": {
       "positioning": "Pylon lets humans and AI agents collaborate on customer work, investigating, resolving, and acting on every signal. Trusted by 1,500+ B2B companies.",
