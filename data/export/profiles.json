@@ -1,13 +1,54 @@
 {
+<<<<<<< HEAD
   "generatedAt": "2026-08-21T23:59:59.999Z",
+=======
+  "generatedAt": "2026-12-26T10:58:33.945Z",
+>>>>>>> cc0ee984b48158abb07049de1f0d3d5f30c5e8cc
   "profiles": {
     "posthog": {
       "positioning": "PostHog automatically diagnoses problems, fixes bugs, and generates pull requests – all without you having to prompt it.",
       "category": null,
+<<<<<<< HEAD
       "openRoles": null,
       "hiringFocus": [],
       "footprint": [],
       "techStack": [],
+=======
+      "openRoles": 6,
+      "hiringFocus": [
+        {
+          "name": "Engineering",
+          "count": 2
+        },
+        {
+          "name": "People & Ops",
+          "count": 1
+        },
+        {
+          "name": "Product Management",
+          "count": 1
+        },
+        {
+          "name": "Finance",
+          "count": 1
+        },
+        {
+          "name": "Sales & Customer Success",
+          "count": 1
+        }
+      ],
+      "footprint": [
+        "Remote",
+        "Hybrid (UK)",
+        "Remote (US)"
+      ],
+      "techStack": [
+        "Kubernetes",
+        "Terraform",
+        "Segment",
+        "Salesforce"
+      ],
+>>>>>>> cc0ee984b48158abb07049de1f0d3d5f30c5e8cc
       "buyingRoles": [],
       "compliance": [],
       "stage": null,
@@ -28,11 +69,61 @@
     "supabase": {
       "positioning": "Build production-grade applications with a Postgres database, Authentication, instant APIs, Realtime, Functions, Storage and Vector embeddings. Start for free.",
       "category": null,
+<<<<<<< HEAD
       "openRoles": null,
       "hiringFocus": [],
       "footprint": [],
       "techStack": [],
       "buyingRoles": [],
+=======
+      "openRoles": 78,
+      "hiringFocus": [
+        {
+          "name": "Engineering",
+          "count": 34
+        },
+        {
+          "name": "Support",
+          "count": 12
+        },
+        {
+          "name": "Marketing",
+          "count": 7
+        },
+        {
+          "name": "Operations",
+          "count": 5
+        },
+        {
+          "name": "Success",
+          "count": 5
+        }
+      ],
+      "footprint": [
+        "Remote, AMER",
+        "Remote, Global",
+        "Remote, EMEA",
+        "Remote, APAC",
+        "Remote, San Francisco, CA, US",
+        "Remote, Japan"
+      ],
+      "techStack": [
+        "Postgres",
+        "BigQuery",
+        "HubSpot",
+        "Stripe",
+        "Kubernetes",
+        "Terraform",
+        "Redis",
+        "Segment",
+        "dbt",
+        "ClickHouse"
+      ],
+      "buyingRoles": [
+        "Partnerships",
+        "Security & Compliance"
+      ],
+>>>>>>> cc0ee984b48158abb07049de1f0d3d5f30c5e8cc
       "compliance": [],
       "stage": null,
       "whyNow": [
@@ -42,11 +133,48 @@
     "resend": {
       "positioning": "The best way to reach humans instead of spam folders. Deliver transactional and marketing emails at scale.",
       "category": null,
+<<<<<<< HEAD
       "openRoles": null,
       "hiringFocus": [],
       "footprint": [],
       "techStack": [],
       "buyingRoles": [],
+=======
+      "openRoles": 15,
+      "hiringFocus": [
+        {
+          "name": "Engineering",
+          "count": 12
+        },
+        {
+          "name": "Operations",
+          "count": 2
+        },
+        {
+          "name": "Sales",
+          "count": 1
+        }
+      ],
+      "footprint": [
+        "Europe",
+        "Americas"
+      ],
+      "techStack": [
+        "Kubernetes",
+        "Terraform",
+        "Snowflake",
+        "Databricks",
+        "BigQuery",
+        "Redshift",
+        "dbt",
+        "Airflow",
+        "Fivetran",
+        "ClickHouse"
+      ],
+      "buyingRoles": [
+        "Security & Compliance"
+      ],
+>>>>>>> cc0ee984b48158abb07049de1f0d3d5f30c5e8cc
       "compliance": [],
       "stage": null,
       "whyNow": []
@@ -100,10 +228,43 @@
     "airbyte": {
       "positioning": "Airbyte is the open-source data integration platform: ELT pipelines into any warehouse, a context layer for AI agents, and 600+ connectors behind both.",
       "category": "open-source data integration platform",
+<<<<<<< HEAD
       "openRoles": null,
       "hiringFocus": [],
       "footprint": [],
       "techStack": [],
+=======
+      "openRoles": 8,
+      "hiringFocus": [
+        {
+          "name": "Engineering",
+          "count": 4
+        },
+        {
+          "name": "Sales",
+          "count": 2
+        },
+        {
+          "name": "IT & Security",
+          "count": 1
+        },
+        {
+          "name": "Marketing",
+          "count": 1
+        }
+      ],
+      "footprint": [
+        "San Francisco",
+        "Toronto"
+      ],
+      "techStack": [
+        "Kafka",
+        "Postgres",
+        "Kubernetes",
+        "Terraform",
+        "Outreach"
+      ],
+>>>>>>> cc0ee984b48158abb07049de1f0d3d5f30c5e8cc
       "buyingRoles": [],
       "compliance": [],
       "stage": null,
@@ -124,11 +285,54 @@
     "vanta": {
       "positioning": "Vanta automates the complex and time-consuming process of SOC 2, HIPAA, ISO 27001, PCI, and GDPR compliance certification. Automate your security monitoring in weeks instead of mon",
       "category": null,
+<<<<<<< HEAD
       "openRoles": null,
       "hiringFocus": [],
       "footprint": [],
       "techStack": [],
       "buyingRoles": [],
+=======
+      "openRoles": 37,
+      "hiringFocus": [
+        {
+          "name": "Revenue",
+          "count": 30
+        },
+        {
+          "name": "Marketing",
+          "count": 3
+        },
+        {
+          "name": "Software Engineering",
+          "count": 2
+        },
+        {
+          "name": "Product Design",
+          "count": 1
+        },
+        {
+          "name": "People",
+          "count": 1
+        }
+      ],
+      "footprint": [
+        "London, UK",
+        "Dublin, Ireland",
+        "Remote U.S.",
+        "Tokyo, Japan",
+        "Sydney, Australia",
+        "Remote - Canada"
+      ],
+      "techStack": [
+        "Kubernetes",
+        "Salesforce",
+        "Outreach",
+        "Segment"
+      ],
+      "buyingRoles": [
+        "Security & Compliance"
+      ],
+>>>>>>> cc0ee984b48158abb07049de1f0d3d5f30c5e8cc
       "compliance": [],
       "stage": null,
       "whyNow": []
@@ -148,10 +352,40 @@
     "linear": {
       "positioning": "Purpose-built for planning and building products with AI agents.",
       "category": null,
+<<<<<<< HEAD
       "openRoles": null,
       "hiringFocus": [],
       "footprint": [],
       "techStack": [],
+=======
+      "openRoles": 30,
+      "hiringFocus": [
+        {
+          "name": "GTM",
+          "count": 16
+        },
+        {
+          "name": "Product",
+          "count": 13
+        },
+        {
+          "name": "Operations",
+          "count": 1
+        }
+      ],
+      "footprint": [
+        "Europe",
+        "North America",
+        "London",
+        "Singapore"
+      ],
+      "techStack": [
+        "Postgres",
+        "Redis",
+        "Stripe",
+        "HubSpot"
+      ],
+>>>>>>> cc0ee984b48158abb07049de1f0d3d5f30c5e8cc
       "buyingRoles": [],
       "compliance": [],
       "stage": null,
@@ -250,6 +484,39 @@
       "stage": null,
       "whyNow": []
     },
+<<<<<<< HEAD
+=======
+    "inngest": {
+      "positioning": "Build reliable background jobs, workflows, and AI agents without extra infrastructure. Automatic retries, flow control, and step-level observability.",
+      "category": null,
+      "openRoles": 3,
+      "hiringFocus": [
+        {
+          "name": "Engineering",
+          "count": 2
+        },
+        {
+          "name": "Solutions Engineering",
+          "count": 1
+        }
+      ],
+      "footprint": [
+        "US/San Francisco"
+      ],
+      "techStack": [
+        "ClickHouse",
+        "Kafka",
+        "Kubernetes",
+        "Postgres",
+        "Redis",
+        "Terraform"
+      ],
+      "buyingRoles": [],
+      "compliance": [],
+      "stage": "Hiring selectively — a handful of open roles",
+      "whyNow": []
+    },
+>>>>>>> cc0ee984b48158abb07049de1f0d3d5f30c5e8cc
     "zluri": {
       "positioning": "Zluri helps enterprise security and IT teams govern identities, automate access reviews, and enforce least privilege. Get a demo.",
       "category": null,

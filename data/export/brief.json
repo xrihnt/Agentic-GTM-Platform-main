@@ -1,4 +1,5 @@
 {
+<<<<<<< HEAD
   "date": "2026-08-21",
   "generatedAt": "2026-12-26T19:58:34.706Z",
   "headline": "Friday 21 August — 4 accounts moved overnight",
@@ -1181,6 +1182,13 @@
     }
   ],
   "belowThreshold": 1,
+=======
+  "date": "2026-12-26",
+  "generatedAt": "2026-12-26T10:58:33.976Z",
+  "headline": "Saturday 26 December — nothing moved overnight",
+  "entries": [],
+  "belowThreshold": 0,
+>>>>>>> cc0ee984b48158abb07049de1f0d3d5f30c5e8cc
   "totals": {
     "accountsMoved": 4,
     "signalsFired": 14,
